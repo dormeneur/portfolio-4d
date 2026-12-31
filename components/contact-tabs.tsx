@@ -1,14 +1,13 @@
 "use client"
 
 import { useState } from "react"
-import { CalendarDays, MessageSquare } from "lucide-react"
 import { CalEmbed } from "@/components/cal-embed"
 import { SayHello } from "@/components/say-hello"
 import { cn } from "@/lib/utils"
 
 const tabs = [
-  { id: "message", label: "send a message", icon: MessageSquare },
-  { id: "call", label: "book a call", icon: CalendarDays },
+  { id: "message", label: "send a message" },
+  { id: "call", label: "book a call" },
 ] as const
 
 // ponytail: both panes stay mounted, hidden via CSS — the message tab is the
@@ -19,21 +18,15 @@ export function ContactTabs() {
 
   return (
     <div>
-      <div className="flex flex-wrap gap-3 font-mono text-sm" role="tablist">
+      <div className="flex flex-wrap gap-2" role="tablist">
         {tabs.map((t) => (
           <button
             key={t.id}
             role="tab"
             aria-selected={active === t.id}
             onClick={() => setActive(t.id)}
-            className={cn(
-              "inline-flex items-center gap-2 rounded-full border px-4 py-1.5 transition-colors",
-              active === t.id
-                ? "border-primary/60 bg-primary/10 text-foreground"
-                : "border-border/60 text-muted-foreground hover:border-primary/40 hover:text-foreground"
-            )}
+            className="btn-line"
           >
-            <t.icon className="h-4 w-4" aria-hidden />
             {t.label}
           </button>
         ))}

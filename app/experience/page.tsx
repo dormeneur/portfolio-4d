@@ -1,60 +1,77 @@
 import type { Metadata } from "next"
-import Image from "next/image"
-import { Linkedin } from "lucide-react"
+import Image, { type StaticImageData } from "next/image"
 import { LINKEDIN_URL } from "@/lib/constants"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
-import { PageShell, PageHeader, SectionLabel } from "@/components/page-shell"
-import { Reveal } from "@/components/reveal"
+import { PageShell, PageHeader, Section } from "@/components/page-shell"
 import sparklinggems from "@/assets/sparklinggems.jpeg"
 import bpo from "@/assets/bpo.jpeg"
 import qat from "@/assets/qat.jpg"
 import gdg from "@/assets/gdg.jpg"
 import { ResumePicker } from "@/components/resume-picker"
 
-const experiences = [
+type Experience = {
+  title: string
+  company: string
+  url?: string
+  location: string
+  period: string
+  type: string
+  image?: StaticImageData
+  imageAlt?: string
+  description: string[]
+}
+
+const experiences: Experience[] = [
   {
-    title: "software development engineer — enterprise systems",
+    title: "software development engineer, enterprise systems",
     company: "Sparkling Gems Co., Ltd.",
+    url: "https://sparklinggemsthailand.com/",
     location: "Bangkok, Thailand",
     period: "may 2026 – jul 2026",
     type: "summer role",
     image: sparklinggems,
+    imageAlt: "Desk with a laptop showing code, an open notebook and a calculator",
     description: [
-      "Sole engineer for a custom ERP + CRM (Jewelry Management System) — reverse-engineered the legacy platform's business logic into formal specs, then built every module.",
-      "FastAPI + PostgreSQL with JWT auth, granular RBAC, and a financial-grade audit trail; Flutter multi-device frontend; Dockerized one-command deployment.",
-      "Added local AI voice-driven invoice/quotation creation and designed a salesman mobile app with QR scanning and image-recognition entries feeding the CRM.",
+      "Sole engineer on JMS, the ERP + CRM that replaced a jewelry workshop's legacy platform. Reverse-engineered its undocumented business logic and delivered inventory, purchasing, sales, job cards and double-entry accounting in 9 weeks.",
+      "Dockerized FastAPI + PostgreSQL with JWT sessions, granular role permissions and an audit trail. One Flutter codebase shipped as a signed Windows app, an Android APK and web.",
+      "Built Ask JMS, a read-only local AI assistant with voice, and a release pipeline with signature checks, backups, health checks and automatic rollback.",
     ],
   },
   {
     title: "software development engineer intern",
     company: "Integra Global Solutions",
+    url: "https://www.globalintegra.com/",
     location: "Chennai, India",
     period: "dec 2025 – feb 2026",
     type: "internship",
     image: bpo,
+    imageAlt: "Aditya and three teammates around a meeting table",
     description: [
-      "Worked on real-world software development tasks, following structured reporting and professional development workflows.",
-      "Collaborated with the team to maintain code quality, meet delivery timelines, and adapt to industry-standard engineering practices.",
+      "Built Rooms.io, a mobile app running a live hotel's check-in/out, payments, staff attendance and worker management.",
+      "Added CCTV-based head counting that alerts staff when room occupancy deviates from the booking.",
     ],
   },
   {
-    title: "app development intern — system design",
+    title: "app development intern, system design",
     company: "Cestrum Technologies Pvt. Ltd.",
+    url: "https://cestrum.tech/",
     location: "Chennai, India",
     period: "oct 2025 – apr 2026",
     type: "internship",
     description: [
       "Worked with the core team on HLD and LLD for a multi-restaurant aggregation platform, translating product requirements into a scalable service and data architecture.",
-      "Drove key architecture and concurrency decisions by applying production experience from V Help, guiding how the platform onboarded and unified multiple restaurant vendors under one system.",
+      "Proposed optimistic locking on order-state transitions to resolve concurrent orders competing for shared kitchen inventory.",
     ],
   },
   {
     title: "quality assurance tester intern",
     company: "RingZero Networks Co., Ltd.",
+    url: "https://www.rznet.com/",
     location: "Bangkok, Thailand",
     period: "jun 2025 – jul 2025",
     type: "internship",
     image: qat,
+    imageAlt: "Aditya with two RingZero colleagues over coffee",
     description: [
       "Ran regression testing on Stitch (Apple GOTY 2023) and Puffies (Apple GOTY 2024) across iPhone, iPad, Mac, and Apple TV.",
       "Built an AI-powered, RAG-based POS Assistant FastAPI service using vector similarity search and Star Schema modeling for natural-language querying of real-time sales data.",
@@ -67,6 +84,7 @@ const experiences = [
     period: "oct 2024 – sep 2025",
     type: "club role",
     image: gdg,
+    imageAlt: "The Google Developer Group VIT Chennai team on the campus steps",
     description: [
       "Contributed to decentralized apps and smart-contract development with the GDG VIT team.",
       "Organized workshops and hackathons to promote blockchain adoption among students.",
@@ -77,96 +95,75 @@ const experiences = [
 export const metadata: Metadata = {
   title: "Work & Resume | Aditya Bharti",
   description:
-    "Roles across enterprise software, development, system design, QA, and blockchain — Sparkling Gems, Integra Global Solutions, Cestrum Technologies, RingZero Networks, and GDG VIT — plus downloadable resume.",
-}
-
-function Bullet({ text }: { text: string }) {
-  return (
-    <li className="flex gap-2 text-sm text-muted-foreground leading-relaxed">
-      <span className="text-primary/50 select-none">—</span>
-      <span>{text}</span>
-    </li>
-  )
+    "Roles across enterprise software, development, system design, QA, and blockchain at Sparkling Gems, Integra Global Solutions, Cestrum Technologies, RingZero Networks, and GDG VIT, plus downloadable resume.",
 }
 
 export default function ExperiencePage() {
   return (
     <PageShell>
-      <PageHeader
-        title="work"
-        subtitle="roles · internships · resume"
-      />
+      <PageHeader title="work" subtitle="where i've worked, what i did there, and my resume at the bottom." />
 
-      <SectionLabel num="01">work</SectionLabel>
-      <div className="relative border-l-2 border-border/40 ml-1.5 pl-8 space-y-8 pb-4">
+      <div>
         {experiences.map((exp) => (
-          <div key={exp.company} className="relative">
-            {/* timeline dot */}
-            <span
-              className="absolute -left-[2.45rem] top-6 h-3 w-3 rounded-full bg-primary ring-4 ring-background"
-              aria-hidden
-            />
-            <div className="tile tile-hover group overflow-hidden">
-              <div className="flex flex-col-reverse sm:flex-row">
-                <div className="flex-1 p-6">
-                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                    <h2 className="font-display font-semibold text-xl text-foreground">
-                      {exp.company}
-                    </h2>
-                    <span className="font-mono text-xs text-muted-foreground/70 shrink-0">
-                      {exp.period} · {exp.location}
-                    </span>
-                  </div>
-                  <p className="mt-1 font-mono text-sm text-primary/80">{exp.title}</p>
-                  <span className="chip mt-3">{exp.type}</span>
-                  <Collapsible>
-                    <div className="mt-5 grid grid-cols-2 sm:flex gap-3 font-mono text-xs">
-                      <CollapsibleTrigger className="group/more inline-flex items-center justify-center rounded-sm border border-border px-3 py-2 text-foreground hover:border-primary/60 transition-colors">
-                        <span className="group-data-[state=open]/more:hidden">+ show more</span>
-                        <span className="hidden group-data-[state=open]/more:inline">− show less</span>
-                      </CollapsibleTrigger>
-                      <a
-                        href={LINKEDIN_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 rounded-sm bg-[#0A66C2] px-3 py-2 text-white hover:bg-[#004182] transition-colors"
-                      >
-                        <Linkedin className="h-3.5 w-3.5" /> linkedin
-                      </a>
-                    </div>
-                    <CollapsibleContent>
-                      <ul className="mt-4 space-y-2">
-                        {exp.description.map((d, i) => (
-                          <Bullet key={i} text={d} />
-                        ))}
-                      </ul>
-                    </CollapsibleContent>
-                  </Collapsible>
-                </div>
-                {exp.image && (
-                  <div className="relative h-52 sm:h-auto sm:w-72 lg:w-96 shrink-0 border-b sm:border-b-0 sm:border-l border-border/60">
-                    <Image
-                      src={exp.image}
-                      alt={exp.company}
-                      fill
-                      className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-                    />
-                  </div>
-                )}
-              </div>
+          <article
+            key={exp.company}
+            className="group grid gap-6 border-t border-foreground/15 py-10 md:grid-cols-12 md:gap-10 md:py-14"
+          >
+            <div className="md:order-2 md:col-span-4">
+              {exp.image && (
+                <Image
+                  src={exp.image}
+                  alt={exp.imageAlt ?? ""}
+                  className="aspect-[4/3] w-full object-cover transition-[filter] duration-500 [@media(hover:hover)]:grayscale [@media(hover:hover)]:group-hover:grayscale-0"
+                />
+              )}
             </div>
-          </div>
+            <div className="md:col-span-8">
+              <p className="text-muted-foreground">
+                {exp.period} in {exp.location.split(",")[0]}
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
+                {exp.url ? (
+                  <a
+                    href={exp.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-primary"
+                  >
+                    {exp.company}
+                  </a>
+                ) : (
+                  exp.company
+                )}
+              </h2>
+              <p className="mt-3 text-lg">
+                {exp.title} <span className="text-muted-foreground">({exp.type})</span>
+              </p>
+              <Collapsible>
+                <CollapsibleTrigger className="btn-line group/more mt-6">
+                  <span className="group-data-[state=open]/more:hidden">what i did</span>
+                  <span className="hidden group-data-[state=open]/more:inline">show less</span>
+                </CollapsibleTrigger>
+                <CollapsibleContent>
+                  <ul className="mt-6 max-w-2xl list-disc space-y-3 pl-5 leading-relaxed text-muted-foreground marker:text-primary">
+                    {exp.description.map((d) => (
+                      <li key={d}>{d}</li>
+                    ))}
+                  </ul>
+                </CollapsibleContent>
+              </Collapsible>
+            </div>
+          </article>
         ))}
       </div>
 
-      {/* no border-t here: the timeline already ends the work section */}
-      <section id="resume" className="py-12 scroll-mt-20">
-        <Reveal>
-          <SectionLabel num="02">resume</SectionLabel>
-          <ResumePicker />
-        </Reveal>
-      </section>
+      <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="btn-line">
+        full history on linkedin
+      </a>
 
+      <Section title="resume" id="resume">
+        <ResumePicker />
+      </Section>
     </PageShell>
   )
 }

@@ -1,70 +1,53 @@
+import type { CSSProperties } from "react"
 import type { Metadata } from "next"
-import { Github, Instagram, Linkedin, Mail, Phone } from "lucide-react"
 import { PageShell, PageHeader, Section } from "@/components/page-shell"
 import { ContactTabs } from "@/components/contact-tabs"
 import { CopyEmail } from "@/components/copy-email"
-import { cn } from "@/lib/utils"
 import { EMAIL, GITHUB_URL, INSTAGRAM_URL, LINKEDIN_URL, LOCATIONS } from "@/lib/constants"
 
 export const metadata: Metadata = {
   title: "Contact | Aditya Bharti",
   description:
-    "Book a call or send Aditya Bharti a message directly — also on LinkedIn, GitHub, and Instagram. Open to internships, freelance, and collaborations.",
+    "Book a call or send Aditya Bharti a message directly. Also on LinkedIn, GitHub, and Instagram. Open to internships, freelance, and collaborations.",
 }
 
+const brand = (color: string) => ({ "--hover": color }) as CSSProperties
+
 const socials = [
-  { label: "@aadityabhartii", href: LINKEDIN_URL, icon: Linkedin, color: "bg-[#0A66C2] hover:bg-[#004182] text-white" },
-  { label: "@dormeneur", href: GITHUB_URL, icon: Github, color: "bg-[#238636] hover:bg-[#2ea043] text-white" },
-  { label: "@ifnotadi", href: INSTAGRAM_URL, icon: Instagram, color: "bg-[#E1306C] hover:bg-[#c1275b] text-white" },
+  { site: "linkedin", handle: "@aadityabhartii", href: LINKEDIN_URL, color: "#0A66C2" },
+  { site: "github", handle: "@dormeneur", href: GITHUB_URL, color: "#238636" },
+  { site: "instagram", handle: "@ifnotadi", href: INSTAGRAM_URL, color: "#C1275B" },
 ]
 
-const pill = "inline-flex items-center gap-2 rounded-sm px-4 py-2 transition-colors"
+const row =
+  "contact-row flex w-full flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-foreground/15 py-5 text-left"
+const value = "break-all font-display text-xl font-medium sm:text-3xl"
 
 export default function ContactPage() {
   return (
     <PageShell>
-      <PageHeader
-        title="contact"
-        subtitle="open to internships · freelance · collaborations"
-      />
+      <PageHeader title="contact" subtitle="open to internships, freelance work and collaborations." />
 
-      <section className="pb-10">
-        <div className="flex flex-wrap items-center gap-3 font-mono text-sm">
-          <CopyEmail
-            className={cn(pill, "bg-zinc-600 hover:bg-zinc-500 text-white")}
-            copied={<>✓ copied!</>}
-          >
-            <Mail className="h-4 w-4" aria-hidden />
-            {EMAIL}
-          </CopyEmail>
-          {socials.map((s) => (
-            <a
-              key={s.label}
-              href={s.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(pill, s.color)}
-            >
-              <s.icon className="h-4 w-4" aria-hidden />
-              {s.label}
-            </a>
-          ))}
-        </div>
-        <div className="mt-3 flex flex-wrap items-center gap-3 font-mono text-sm">
-          {LOCATIONS.map((loc) => (
-            <a
-              key={loc.code}
-              href={`tel:${loc.phone.replace(/\s/g, "")}`}
-              className={cn(pill, "bg-zinc-100 hover:bg-white text-zinc-900")}
-            >
-              <Phone className="h-4 w-4" aria-hidden />
-              {loc.phone}
-            </a>
-          ))}
-        </div>
+      <section className="border-b border-foreground/15">
+        <CopyEmail className={row} copied={<span className={value}>copied, talk soon</span>}>
+          <span className={value}>{EMAIL}</span>
+          <span className="contact-site">tap to copy</span>
+        </CopyEmail>
+        {socials.map((s) => (
+          <a key={s.site} href={s.href} target="_blank" rel="noopener noreferrer" className={row} style={brand(s.color)}>
+            <span className={value}>{s.handle}</span>
+            <span className="contact-site">{s.site}</span>
+          </a>
+        ))}
+        {LOCATIONS.map((loc) => (
+          <a key={loc.code} href={`tel:${loc.phone.replace(/\s/g, "")}`} className={row}>
+            <span className={value}>{loc.phone}</span>
+            <span className="contact-site">{loc.city.split(", ")[1].toLowerCase()}</span>
+          </a>
+        ))}
       </section>
 
-      <Section label="get in touch" num="01">
+      <Section title="say hello">
         <ContactTabs />
       </Section>
     </PageShell>

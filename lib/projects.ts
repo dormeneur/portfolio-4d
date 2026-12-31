@@ -11,9 +11,15 @@ export type Project = {
   title: string
   tagline: string
   status: string
+  detail?: string
   image?: StaticImageData
+  /** backdrop behind the artwork; matches the logo's own background so its edges vanish */
+  color?: string
+  /** true for screenshots and scenes that should fill the frame; logos are shown whole */
+  fill?: boolean
   github?: string
   live?: string
+  dataset?: string
   tech: string[]
   tags: Tag[]
 }
@@ -25,6 +31,9 @@ export type Tag = (typeof TAGS)[number]
 export const projects: Project[] = [
   {
     title: "jms",
+    detail: "replaced a jewelry workshop's legacy system in 9 weeks, with me as the only engineer. inventory, sales, job cards, accounting, and a local ai assistant you can talk to.",
+    color: "#060b14",
+    fill: true,
     image: jms,
     tagline: "jewelry manufacturing erp + crm",
     status: "ongoing",
@@ -33,6 +42,8 @@ export const projects: Project[] = [
   },
   {
     title: "v help",
+    detail: "timetables, attendance, exams and grades from the college portal, next to campus services. 1,280+ active users.",
+    color: "#023059",
     tagline: "college services & student utility app",
     status: "ongoing",
     image: vhelp,
@@ -42,6 +53,8 @@ export const projects: Project[] = [
   },
   {
     title: "queez",
+    detail: "live multiplayer quizzes over websockets, with ai-powered learning on top.",
+    color: "#cc8222",
     tagline: "ai-powered learning & live quiz platform",
     status: "runner-up",
     image: queez,
@@ -51,6 +64,7 @@ export const projects: Project[] = [
   },
   {
     title: "rooms.io",
+    detail: "runs a live hotel: check-in and out, payments, staff attendance, and cctv head counts that flag a room when they don't match the booking.",
     tagline: "hotel booking & management app",
     status: "completed",
     github: "https://github.com/dormeneur/THE-HOTEL-APP",
@@ -59,6 +73,8 @@ export const projects: Project[] = [
   },
   {
     title: "junkwunk",
+    detail: "connects people selling scrap with the rag pickers who collect it. built in 24 hours, took 2nd place at hack-n-droid 2025.",
+    color: "#1a1625",
     tagline: "rag picker & seller marketplace",
     status: "completed",
     image: junkwunk,
@@ -68,6 +84,8 @@ export const projects: Project[] = [
   },
   {
     title: "jarvis",
+    detail: "answers from your own notes and cites the file, without anything reaching a cloud model. versioned sync for offline phones, and a desktop companion you can talk to.",
+    color: "#101012",
     image: jarvis,
     tagline: "offline ai second brain, synced to your phone",
     status: "ongoing",
@@ -77,6 +95,8 @@ export const projects: Project[] = [
   },
   {
     title: "cyber gallery & nft",
+    color: "#05070c",
+    fill: true,
     tagline: "decentralized art gallery on ethereum",
     status: "completed",
     image: artgallery,
@@ -87,6 +107,10 @@ export const projects: Project[] = [
   },
   {
     title: "deepfake detection",
+    detail: "catches face swaps by how the person walks, at 94.95% roc-auc. the paper is accepted at ieee ism 2026.",
+    dataset: "https://ieee-dataport.org/documents/deepfake-detection-using-gait-analysis",
+    color: "#ffffff",
+    fill: true,
     image: deepfake,
     tagline: "gait analysis & machine learning",
     status: "research",
@@ -96,6 +120,7 @@ export const projects: Project[] = [
   },
   {
     title: "qkd × gnn",
+    detail: "routing on a 50-node quantum network. about 0.80 auc-roc, where six baselines sat near 0.50.",
     tagline: "optimizing quantum key distribution with graph neural networks",
     status: "research",
     github: "https://github.com/dormeneur/QKD_Optimisation_GNN_fork",

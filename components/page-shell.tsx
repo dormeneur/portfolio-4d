@@ -1,58 +1,38 @@
 import type { ReactNode } from "react"
 import { ScrambleText } from "@/components/scramble-text"
 import { Reveal } from "@/components/reveal"
+import { cn } from "@/lib/utils"
 
 export function PageShell({ children }: { children: ReactNode }) {
-  return <div className="max-w-6xl mx-auto px-5 sm:px-8">{children}</div>
+  return <div className="mx-auto max-w-[88rem] px-5 sm:px-10">{children}</div>
 }
 
-export function PageHeader({
-  title,
-  subtitle,
-}: {
-  title: string
-  subtitle?: string
-}) {
+export function PageHeader({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
-    <header className="relative pt-16 sm:pt-20 pb-10">
-      <div className="absolute inset-x-0 top-0 h-64 bg-dots -z-10" aria-hidden />
-      <h1 className="font-display text-5xl sm:text-7xl font-bold tracking-tighter cursor-default">
+    <header className="pt-20 pb-14 sm:pt-28 sm:pb-20">
+      <h1 className="display cursor-default text-[clamp(4rem,14vw,12rem)] !leading-none">
         <ScrambleText text={title} />
-        <span className="text-primary">.</span>
       </h1>
-      {subtitle && (
-        <p className="mt-3 font-mono text-xs sm:text-sm uppercase tracking-[0.2em] text-muted-foreground/70">
-          {subtitle}
-        </p>
-      )}
+      {subtitle && <p className="mt-5 max-w-2xl text-pretty text-lg sm:mt-10 text-muted-foreground sm:text-xl">{subtitle}</p>}
     </header>
   )
 }
 
-export function SectionLabel({ num, children }: { num?: string; children: string }) {
-  return (
-    <p className="font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground/70 mb-6">
-      {num && <span className="text-primary mr-2">{num}</span>}
-      {children}
-    </p>
-  )
-}
-
 export function Section({
-  label,
-  num,
+  title,
   id,
+  className,
   children,
 }: {
-  label?: string
-  num?: string
+  title?: string
   id?: string
+  className?: string
   children: ReactNode
 }) {
   return (
-    <section id={id} className="py-12 border-t border-border scroll-mt-20">
+    <section id={id} className={cn("scroll-mt-20 py-12 sm:py-16", className)}>
       <Reveal>
-        {label && <SectionLabel num={num}>{label}</SectionLabel>}
+        {title && <h2 className="mb-8 font-display text-3xl font-semibold tracking-tight sm:mb-10 sm:text-5xl">{title}</h2>}
         {children}
       </Reveal>
     </section>

@@ -13,10 +13,8 @@ const config: Config = {
   theme: {
   	extend: {
   		fontFamily: {
-  			sans: ['Inter', 'system-ui', 'sans-serif'],
-  			mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-  			display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
-  			serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+  			sans: ['var(--font-body)', 'system-ui', 'sans-serif'],
+  			display: ['var(--font-display)', 'system-ui', 'sans-serif'],
   		},
   		colors: {
   			background: 'hsl(var(--background))',

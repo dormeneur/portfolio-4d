@@ -18,8 +18,10 @@ There is no test setup. `next.config.mjs` sets `ignoreBuildErrors` / `ignoreDuri
 
 ## Architecture
 
-- **Pages**: one folder per section under `app/` (`about`, `projects`, `experience`, `skills`, `resume`, `contact`, `hire-me`). All content (project lists, experience entries, etc.) is hardcoded as data arrays at the top of each `page.tsx` — there is no CMS, API, or data layer. Editing content = editing those arrays.
-- **Layout** (`app/layout.tsx`): global chrome lives here — `Navbar`, `Footer`, `ProgressTracker`, `ScrollToTop`, and `ThemeProvider` with `forcedTheme="dark"`. The site is dark-mode only; don't build light-mode variants.
+- **Pages**: `/`, `/about`, `/experience`, `/projects`, `/contact` under `app/`, plus `app/api/contact/route.ts` (edge, Resend). Content is hardcoded in arrays at the top of each `page.tsx`; projects live in `lib/projects.ts`. There is no CMS.
+- **Layout** (`app/layout.tsx`): fonts (Chakra Petch for display, IBM Plex Sans for body), `BackgroundCube`, `Navbar`, `Footer`. The site is dark-mode only; don't build light-mode variants.
+- **Cube**: `lib/cube-scene.ts` is the three.js scene (loaded after hydration), `components/background-cube.tsx` mounts it and owns the loader. It rests beside each page title, breaks apart with scroll, and rebuilds behind the footer. It must never compete with text: tune the opacity values in `frame()`.
+- **Colour**: red is the only accent. Brand colours (GitHub green etc.) appear on hover, through the `--hover` variable on `.btn-line` and `.contact-row`.
 - **Components**: `components/*.tsx` are the handful of custom site components (navbar, footer, animated-section, etc.). `components/ui/` is the full stock shadcn/ui set — treat as vendored library code, add via `npx shadcn@latest add <name>`, and prefer these before writing new UI.
 - **Styling**: `app/globals.css` is the active stylesheet (per `components.json`); `styles/globals.css` is leftover v0 scaffolding and unused. Path alias `@/*` maps to repo root.
 - **Images**: `images.unoptimized: true` is set; some project images are remote Vercel Blob URLs, others live in `public/`.
