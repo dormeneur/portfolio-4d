@@ -83,12 +83,26 @@ export function Stack({ children }: { children: ReactNode }) {
     measure()
     draw()
     let alive = true
-    document.fonts?.ready.then(() => alive && measure())
+    // equalising heights moves everything below the deck, so a link straight to
+    // a section down there (/experience#resume) has to be aimed again
+    let untouched = true
+    const touched = () => {
+      untouched = false
+    }
+    const INPUTS = ["wheel", "touchstart", "keydown", "pointerdown"] as const
+    INPUTS.forEach((e) => window.addEventListener(e, touched, { once: true, passive: true }))
+    document.fonts?.ready.then(() => {
+      if (!alive) return
+      measure()
+      const target = location.hash && document.getElementById(location.hash.slice(1))
+      if (target && untouched) target.scrollIntoView({ behavior: "instant" as ScrollBehavior })
+    })
     window.addEventListener("scroll", schedule, { passive: true })
     window.addEventListener("resize", onResize)
     return () => {
       alive = false
       cancelAnimationFrame(raf)
+      INPUTS.forEach((e) => window.removeEventListener(e, touched))
       window.removeEventListener("scroll", schedule)
       window.removeEventListener("resize", onResize)
     }
