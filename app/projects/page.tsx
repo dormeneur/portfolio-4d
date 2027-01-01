@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { PageShell, PageHeader, Section } from "@/components/page-shell"
-import { ProjectGrid } from "@/components/project-grid"
+import { ProjectDeck } from "@/components/project-deck"
 import { GITHUB_URL } from "@/lib/constants"
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export default function ProjectsPage() {
         subtitle="things i've built: mobile apps, ai systems, a bit of blockchain, and two research projects."
       />
 
-      <ProjectGrid />
+      <ProjectDeck />
 
       <Section>
         <a

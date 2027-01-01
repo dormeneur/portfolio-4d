@@ -1,10 +1,9 @@
-import type { CSSProperties } from "react"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ScrambleText } from "@/components/scramble-text"
 import { PageShell } from "@/components/page-shell"
-import { ProjectArt } from "@/components/project-art"
-import { ProjectLinks } from "@/components/project-links"
+import { ProjectPanel } from "@/components/project-panel"
+import { Stack } from "@/components/stack"
 import { projects } from "@/lib/projects"
 import { CopyEmail } from "@/components/copy-email"
 import { GITHUB_URL, LINKEDIN_URL } from "@/lib/constants"
@@ -61,27 +60,14 @@ export default function HomePage() {
       </section>
 
       <section aria-labelledby="selected-work" className="pb-24 pt-24 sm:pt-40">
-        <h2 id="selected-work" className="display mb-10 text-[clamp(3rem,8vw,7rem)] sm:mb-16">
+        <h2 id="selected-work" className="display mb-14 text-[clamp(3rem,8vw,7rem)] sm:mb-20">
           selected work
         </h2>
-        <div className="space-y-6">
+        <Stack>
           {work.map((p, i) => (
-            <article key={p.title} className="stack-panel" style={{ "--i": i } as CSSProperties}>
-              <div className="grid border-t border-foreground/20 bg-card md:h-[min(34rem,calc(100svh-9rem))] md:grid-cols-[1fr_1.15fr]">
-                <ProjectArt p={p} className="h-52 md:order-2 md:h-auto" />
-                <div className="flex flex-col p-6 md:p-10">
-                  <h3 className="display text-5xl lg:text-7xl">{p.title}</h3>
-                  <p className="mt-5 text-lg leading-snug text-foreground md:text-xl">{p.tagline}</p>
-                  <p className="mt-3 max-w-md leading-relaxed text-muted-foreground">{p.detail}</p>
-                  <p className="mt-auto pt-6 text-sm text-muted-foreground">
-                    {p.status}. {p.tech.join(", ")}.
-                  </p>
-                  <ProjectLinks p={p} className="mt-5" />
-                </div>
-              </div>
-            </article>
+            <ProjectPanel key={p.title} p={p} count={`${i + 1} of ${work.length}`} />
           ))}
-        </div>
+        </Stack>
         <Link href="/projects" className="btn mt-12">
           all {projects.length} projects
         </Link>

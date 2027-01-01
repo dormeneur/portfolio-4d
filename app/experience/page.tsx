@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
-import Image, { type StaticImageData } from "next/image"
+import type { StaticImageData } from "next/image"
 import { LINKEDIN_URL } from "@/lib/constants"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+import { Panel } from "@/components/panel"
+import { Stack } from "@/components/stack"
 import { PageShell, PageHeader, Section } from "@/components/page-shell"
 import sparklinggems from "@/assets/sparklinggems.jpeg"
 import bpo from "@/assets/bpo.jpeg"
@@ -103,61 +104,48 @@ export default function ExperiencePage() {
     <PageShell>
       <PageHeader title="work" subtitle="where i've worked, what i did there, and my resume at the bottom." />
 
-      <div>
-        {experiences.map((exp) => (
-          <article
+      <Stack>
+        {experiences.map((exp, i) => (
+          <Panel
             key={exp.company}
-            className="group grid gap-6 border-t border-foreground/15 py-10 md:grid-cols-12 md:gap-10 md:py-14"
+            priority={i === 0}
+            art={{ title: exp.company.split(" ")[0], image: exp.image, alt: exp.imageAlt, fit: "cover" }}
           >
-            <div className="md:order-2 md:col-span-4">
-              {exp.image && (
-                <Image
-                  src={exp.image}
-                  alt={exp.imageAlt ?? ""}
-                  className="aspect-[4/3] w-full object-cover transition-[filter] duration-500 [@media(hover:hover)]:grayscale [@media(hover:hover)]:group-hover:grayscale-0"
-                />
+            <p className="mb-5 flex justify-between gap-4 text-sm text-muted-foreground">
+              <span>
+                {exp.period}, {exp.location.split(",")[0].toLowerCase()}
+              </span>
+              <span className="shrink-0">
+                {i + 1} of {experiences.length}
+              </span>
+            </p>
+            <h2 className="display !leading-[0.95] text-balance text-4xl lg:text-5xl">
+              {exp.url ? (
+                <a
+                  href={exp.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-primary"
+                >
+                  {exp.company}
+                </a>
+              ) : (
+                exp.company
               )}
-            </div>
-            <div className="md:col-span-8">
-              <p className="text-muted-foreground">
-                {exp.period} in {exp.location.split(",")[0]}
-              </p>
-              <h2 className="mt-3 font-display text-3xl font-semibold leading-[1.05] tracking-tight sm:text-5xl">
-                {exp.url ? (
-                  <a
-                    href={exp.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-colors hover:text-primary"
-                  >
-                    {exp.company}
-                  </a>
-                ) : (
-                  exp.company
-                )}
-              </h2>
-              <p className="mt-3 text-lg">
-                {exp.title} <span className="text-muted-foreground">({exp.type})</span>
-              </p>
-              <Collapsible>
-                <CollapsibleTrigger className="btn-line group/more mt-6">
-                  <span className="group-data-[state=open]/more:hidden">what i did</span>
-                  <span className="hidden group-data-[state=open]/more:inline">show less</span>
-                </CollapsibleTrigger>
-                <CollapsibleContent>
-                  <ul className="mt-6 max-w-2xl list-disc space-y-3 pl-5 leading-relaxed text-muted-foreground marker:text-primary">
-                    {exp.description.map((d) => (
-                      <li key={d}>{d}</li>
-                    ))}
-                  </ul>
-                </CollapsibleContent>
-              </Collapsible>
-            </div>
-          </article>
+            </h2>
+            <p className="mt-4 text-lg leading-snug">
+              {exp.title} <span className="text-muted-foreground">({exp.type})</span>
+            </p>
+            <ul className="mt-5 list-disc space-y-2.5 pl-5 text-[0.95rem] leading-relaxed text-muted-foreground marker:text-primary">
+              {exp.description.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
+          </Panel>
         ))}
-      </div>
+      </Stack>
 
-      <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="btn-line">
+      <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="btn-line mt-12">
         full history on linkedin
       </a>
 

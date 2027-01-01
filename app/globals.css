@@ -253,22 +253,55 @@
   }
 }
 
-/* ---- home: project panels that stack as you scroll ---- */
+/* ---- the deck (components/stack.tsx), same on home, work and projects ---- */
 
+.stack {
+  --rest: 6.75rem; /* nav + room for the cards peeking out behind */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.has-filter .stack {
+  --rest: 10.25rem; /* + the filter bar */
+}
 .stack-panel {
   position: sticky;
-  top: calc(5rem + var(--i) * 0.75rem);
+  top: var(--stick, var(--rest));
 }
-/* a panel taller than the space below the nav would hide its own bottom edge */
-@media (max-height: 620px), (max-width: 767px) and (max-height: 740px) {
-  .stack-panel {
-    position: static;
+.stack-card {
+  --depth: 0;
+  --lean: 0;
+  position: relative;
+  min-height: var(--card-h, 0);
+  display: grid;
+  transform-origin: 50% 0;
+  transform: perspective(1400px) translateY(calc(var(--depth) * -0.7rem)) scale(calc(1 - var(--depth) * 0.032))
+    rotateX(calc(var(--lean) * -16deg));
+  will-change: transform;
+}
+/* cards further back sit in shadow */
+.stack-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: hsl(var(--background));
+  opacity: calc(min(var(--depth), 3) * 0.24);
+  pointer-events: none;
+}
+.panel-art {
+  transform: scale(calc(1 + var(--lean) * 0.22));
+}
+@media (min-width: 768px) {
+  .panel {
+    min-height: min(34rem, calc(100svh - var(--rest) - 1.5rem));
   }
 }
-/* filtering /projects: cards glide to their new slot */
-::view-transition-group(*) {
-  animation-duration: 0.45s;
-  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+.filter-bar {
+  scrollbar-width: none;
+}
+.filter-bar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -284,7 +317,6 @@
   .page-transition {
     animation: none;
   }
-  ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;

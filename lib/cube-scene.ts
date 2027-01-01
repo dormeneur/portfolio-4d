@@ -74,7 +74,7 @@ function studioEnvironment(renderer: THREE.WebGLRenderer) {
   return target
 }
 
-export function createCubeScene(canvas: HTMLCanvasElement, home: boolean, onReady: () => void) {
+export function createCubeScene(canvas: HTMLCanvasElement, path: string, onReady: () => void) {
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
   // throws when WebGL is unavailable — the caller treats that as "no cube"
@@ -147,7 +147,10 @@ export function createCubeScene(canvas: HTMLCanvasElement, home: boolean, onRead
     if (still) wake()
   })
 
-  let isHome = home
+  let isHome = path === "/"
+  // pages whose content sits on solid cards can afford brighter debris around them
+  const hasDeck = (p: string) => ["/", "/experience", "/projects"].includes(p)
+  let isDeck = hasDeck(path)
   let layout = poses(isHome, window.innerWidth)
   let footer: HTMLElement | null = null
 
@@ -201,6 +204,13 @@ export function createCubeScene(canvas: HTMLCanvasElement, home: boolean, onRead
   const onDown = () => {
     impulse(2)
     if (!still) kick = Math.min(kick + 0.9, 1.4)
+    active()
+  }
+  // a card landed on the deck: the debris jolts
+  const onPulse = () => {
+    if (still) return
+    kick = Math.min(kick + 0.45, 1.4)
+    impulse(1.1)
     active()
   }
   let lastScroll = window.scrollY
@@ -263,7 +273,7 @@ export function createCubeScene(canvas: HTMLCanvasElement, home: boolean, onRead
       x = damp(x, px, pull, dt)
       y = damp(y, py, pull, dt)
       size = damp(size, mix(rest.size, end.size, finale), pull, dt)
-      opacity = damp(opacity, mix(mix(1, isHome ? 0.22 : 0.07, dimmed), 0.95, finale), still ? 1000 : 4, dt)
+      opacity = damp(opacity, mix(mix(1, isDeck ? 0.22 : 0.07, dimmed), 0.95, finale), still ? 1000 : 4, dt)
     }
 
     pivot.position.set((x - 0.5) * VIEW_H * camera.aspect, (0.5 - y) * VIEW_H, 0)
@@ -300,14 +310,14 @@ export function createCubeScene(canvas: HTMLCanvasElement, home: boolean, onRead
   window.addEventListener("pointerdown", onDown, { passive: true })
   window.addEventListener("scroll", onScroll, { passive: true })
   window.addEventListener("resize", resize)
+  window.addEventListener("cube:pulse", onPulse)
   resize()
 
   return {
-    setPage(home: boolean) {
-      if (home !== isHome) {
-        isHome = home
-        layout = poses(isHome, window.innerWidth)
-      }
+    setPage(path: string) {
+      isHome = path === "/"
+      isDeck = hasDeck(path)
+      layout = poses(isHome, window.innerWidth)
       if (!still) kick = 1.1
       impulse(1.6)
       active()
@@ -321,6 +331,7 @@ export function createCubeScene(canvas: HTMLCanvasElement, home: boolean, onRead
       window.removeEventListener("pointerdown", onDown)
       window.removeEventListener("scroll", onScroll)
       window.removeEventListener("resize", resize)
+      window.removeEventListener("cube:pulse", onPulse)
       scene.traverse((o) => {
         const m = o as THREE.Mesh
         if (!m.isMesh) return

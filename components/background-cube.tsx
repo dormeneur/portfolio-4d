@@ -25,7 +25,7 @@ export function BackgroundCube() {
     import("@/lib/cube-scene")
       .then(({ createCubeScene }) => {
         if (cancelled || !canvasRef.current) return
-        sceneRef.current = createCubeScene(canvasRef.current, pathRef.current === "/", () => setPhase("done"))
+        sceneRef.current = createCubeScene(canvasRef.current, pathRef.current, () => setPhase("done"))
       })
       // no WebGL or a failed chunk: the site works fine without a cube
       .catch(() => !cancelled && setPhase("done"))
@@ -39,7 +39,7 @@ export function BackgroundCube() {
   useEffect(() => {
     if (pathRef.current === pathname) return
     pathRef.current = pathname
-    sceneRef.current?.setPage(pathname === "/")
+    sceneRef.current?.setPage(pathname)
   }, [pathname])
 
   return (
